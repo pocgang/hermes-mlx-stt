@@ -6,7 +6,7 @@ Keep Hermes on your Raspberry Pi. Send its voice notes over your tailnet to an A
 
 **[Install on Mac and Pi](docs/install.md)** · **[Model choice and evaluation](docs/research.md)**
 
-The [Mac smoke test](docs/research.md#what-ran-on-the-mac) transcribed two synthetic clips. The Pi-to-Mac route still needs a test through a running Hermes gateway.
+[Hermes on a Pi transcribed a synthetic German clip](docs/research.md#what-ran-on-the-pi) using the Mac. The gateway restarted with the tested settings. A real Slack voice note through that gateway is still unverified.
 
 | On the Pi | On the Mac |
 | --- | --- |

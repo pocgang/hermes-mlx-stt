@@ -22,6 +22,19 @@ On an M3 Max with 36 GB of memory, we ran the pinned 0.6B checkpoint with Python
 
 We sent the German clip first. All four transcripts matched their source sentences, including the negations. A request with the wrong token returned HTTP 401. This run didn't test human voices, the 1.7B checkpoint, Tailscale or the Hermes gateway on the Pi.
 
+## What ran on the Pi
+
+On 29 December 2026 we tested [this server revision](https://github.com/pocgang/hermes-mlx-stt/commit/477db2bb0eb77aef8b24cc6741e97c7b8f41de3b) with Hermes v1.1.2 (`d8778557d325`). The Mac ran the 0.6B checkpoint as a user LaunchAgent and listened only on loopback. A new Tailscale Serve route used private HTTPS. Existing routes stayed in place. Funnel was off for the new port.
+
+| Pi test with the same synthetic German clip | Result |
+| --- | --- |
+| Multipart HTTPS request to the Mac | HTTP 200 in 0.773 s. Exact transcript. |
+| Hermes `transcribe_audio` in the gateway's Python environment, with the two STT variables exported | Hermes reported provider `openai`. Exact transcript in 3.148 s. |
+
+The initial Hermes preflight found literal `${...}` placeholders despite the values in the profile's `.env`. We stopped before sending audio. A dedicated systemd environment file supplied both values to the user service. After restart the gateway was active and its process environment matched both tested values.
+
+These are two single requests, not a latency benchmark. The Hermes test invoked its transcription function directly. We haven't verified a Slack voice note through the running gateway, natural-speech accuracy or recovery after a device reboot.
+
 ## Measure on your devices
 
 Use the same 20 or more consented clips for both models. Include your normal languages, background noise and short commands with names, numbers and negations. Keep recordings, reference texts and transcripts private.
