@@ -8,15 +8,19 @@ Use a separate virtual environment. The first download needs internet; transcrip
 
 ```sh
 python3.11 -m venv .venv
+.venv/bin/python -m pip install --upgrade 'pip==26.3.1'
 .venv/bin/python -m pip install '.[mac]'
 MODEL_DIR="$HOME/.cache/hermes-mlx-stt/qwen3-asr-0.6b-8bit"
 .venv/bin/hf download mlx-community/Qwen3-ASR-0.6B-8bit \
   --revision 89e96d92ba34aca20b3e29fb10cc284097d1219f --local-dir "$MODEL_DIR"
 ```
 
+The pip step affects only this virtual environment. The first install attempt with pip 25.1.1 stopped at `Invalid version: 'music'` while resolving MLX Audio. Version 26.3.1 completed the install.
+
 Create a dedicated token once. Keep the token file outside the repository. Transfer its contents to the Pi using your password manager or another private channel. Never use your OpenAI key.
 
 ```sh
+set +x
 umask 077
 TOKEN_FILE="$HOME/.config/hermes-mlx-stt/token"
 mkdir -p "$(dirname "$TOKEN_FILE")"
@@ -43,6 +47,7 @@ Leave Serve in the foreground. Copy the HTTPS address it prints, including its p
 In a **Bash** shell on the Pi, enter the dedicated token privately and choose a short recording you may transcribe. The request keeps the token out of command arguments. It prints only the HTTP status; view the response privately if you want to check its words.
 
 ```bash
+set +x
 read -rsp 'Dedicated STT token: ' LOCAL_STT_TOKEN; echo
 read -rp 'Private HTTPS base URL ending in /v1: ' LOCAL_STT_BASE_URL
 if [[ ! $LOCAL_STT_BASE_URL =~ ^https://[a-zA-Z0-9.-]+\.ts\.net(:[0-9]+)?/v1$ || ! $LOCAL_STT_TOKEN =~ ^[[:xdigit:]]{64}$ ]]; then

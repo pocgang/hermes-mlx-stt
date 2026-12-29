@@ -6,6 +6,8 @@ Keep Hermes on your Raspberry Pi. Send its voice notes over your tailnet to an A
 
 **[Install on Mac and Pi](docs/install.md)** · **[Model choice and evaluation](docs/research.md)**
 
+The [Mac smoke test](docs/research.md#what-ran-on-the-mac) transcribed two synthetic clips. The Pi-to-Mac route still needs a test through a running Hermes gateway.
+
 | On the Pi | On the Mac |
 | --- | --- |
 | Hermes sends a voice note to your private HTTPS address. | Tailscale Serve forwards it to a loopback listener. |

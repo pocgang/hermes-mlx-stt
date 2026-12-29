@@ -11,6 +11,17 @@ The [Hermes transcription client](https://github.com/NousResearch/hermes-agent/b
 
 These are weight file sizes, not memory requirements. The model cards identify their license as Apache-2.0. No weights ship in this repository. We have no measured winner for your Mac.
 
+## What ran on the Mac
+
+On an M3 Max with 36 GB of memory, we ran the pinned 0.6B checkpoint with Python 3.11.13, MLX 0.33.0 and MLX Audio 0.6.13. The health endpoint reported ready 5.136 seconds after process start. With the model already on disk and Hugging Face in offline mode, the OpenAI SDK sent two synthetic speech clips over loopback, twice each:
+
+| Clip | Audio duration | First request | Repeat |
+| --- | ---: | ---: | ---: |
+| German | 3.897 s | 1.519 s | 0.133 s |
+| English | 3.191 s | 0.141 s | 0.135 s |
+
+We sent the German clip first. All four transcripts matched their source sentences, including the negations. A request with the wrong token returned HTTP 401. This run didn't test human voices, the 1.7B checkpoint, Tailscale or the Hermes gateway on the Pi.
+
 ## Measure on your devices
 
 Use the same 20 or more consented clips for both models. Include your normal languages, background noise and short commands with names, numbers and negations. Keep recordings, reference texts and transcripts private.
