@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="268" viewBox="0 0 1000 268" role="img" aria-labelledby="title desc">
+<title id="title">Hermes MLX STT</title><desc id="desc">Speech recognition on your Mac for the voice notes your Pi receives.</desc>
+<rect width="1000" height="268" rx="18" fill="#102728"/>
+<path d="M33 35h934M33 231h934" stroke="#34605b"/>
+<g font-family="Helvetica,Arial,sans-serif"><text x="44" y="74" fill="#91ebc0" font-size="16" letter-spacing="3">PRIVATE VOICE TRANSCRIPTION</text>
+<text x="39" y="152" fill="#fff7e2" font-size="76" font-weight="700" letter-spacing="-3">Hermes MLX STT</text>
+<text x="44" y="200" fill="#c6d9cd" font-size="23">Hermes on the Pi. Speech recognition on the Mac.</text></g>
+<rect x="733" y="70" width="218" height="126" rx="22" fill="#193935"/>
+<g fill="none" stroke="#91ebc0" stroke-width="6" stroke-linecap="round"><path d="M753 133h8m10-15v30m12-43v56m12-76v96m12-75v54m12-41v28m12-15h7"/><path d="M857 114h70m-70 20h57m-57 20h37" stroke="#f3d69b"/></g></svg>
